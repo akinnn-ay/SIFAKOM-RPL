@@ -1,0 +1,9 @@
+# Database lokal (jangan di-commit)
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/*.sqlite-wal
+/database/*.sqlite-shm
+/database/*.db
+
+# Cadangan lokal
+/backup/

@@ -1,5 +1,5 @@
 <?php
-require 'lib.php';$u=need();chk();$r=$u['role'];$p=$_GET['p']??'beranda';$msg='';$T=csrf();
+require __DIR__.'/lib.php';$u=need();chk();$r=$u['role'];$p=$_GET['p']??'beranda';$msg='';$T=csrf();
 $menu=['beranda'=>['Beranda',null],'fasilitas'=>['Fasilitas',['mahasiswa','perwakilan','pengelola_fasilitas','pengelola_inventaris']],'jadwal'=>['Jadwal rutin',['pengelola_fasilitas','mahasiswa','perwakilan','pengelola_inventaris']],
 'ajukan'=>['Ajukan',['mahasiswa','perwakilan']],'saya'=>['Pengajuan saya',['mahasiswa','perwakilan']],'proses'=>['Proses',['pengelola_fasilitas','pengelola_inventaris']],'akun'=>['Akun',['admin']]];
 $jenisKu=$r=='pengelola_fasilitas'?'Ruangan':($r=='pengelola_inventaris'?'Proyektor':'');
@@ -39,7 +39,7 @@ function fm($f){return '<input type="hidden" name="t" value="'.csrf().'">';}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css"></head><body class="sky">
-<nav class="glass"><b><img src="logo.jpeg" alt="SIFAKOM Logo" style="height:28px;vertical-align:middle;margin-right:8px;border-radius:4px">SIFAKOM</b><span class="links"><?php foreach($menu as $k=>$m)if(!$m[1]||in_array($r,$m[1]))echo '<a href="?p='.$k.'" class="'.($p==$k?'on':'').'">'.$m[0].'</a>';?></span>
+<nav class="glass"><b><img src="assets/img/logo.jpeg" alt="SIFAKOM Logo" style="height:28px;vertical-align:middle;margin-right:8px;border-radius:4px">SIFAKOM</b><span class="links"><?php foreach($menu as $k=>$m)if(!$m[1]||in_array($r,$m[1]))echo '<a href="?p='.$k.'" class="'.($p==$k?'on':'').'">'.$m[0].'</a>';?></span>
 <form method="post" style="display:inline-flex;align-items:center;gap:12px;margin:0" id="logoutForm"><?=fm(0)?><span style="color:#fff;opacity:.85;font-size:.9rem"><?=h($u['nama'])?></span><button type="button" class="pill-s" style="border:1px solid rgba(255,255,255,.3);font-weight:600" onclick="showLogoutModal()">Keluar</button></form></nav>
 
 <!-- Custom Logout Modal -->

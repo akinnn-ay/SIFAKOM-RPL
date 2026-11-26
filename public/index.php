@@ -1,5 +1,5 @@
 <?php
-require 'lib.php';
+require __DIR__.'/../src/lib.php';
 ?><!doctype html>
 <html lang="id">
 <head>
@@ -18,7 +18,7 @@ require 'lib.php';
 </div>
 
 <nav class="lnav">
- <a class="brand" href="#"><img src="logo.jpeg" alt="SIFAKOM Logo" style="height:24px;vertical-align:middle;margin-right:8px;border-radius:4px">SIFAKOM</a>
+ <a class="brand" href="#"><img src="assets/img/logo.jpeg" alt="SIFAKOM Logo" style="height:24px;vertical-align:middle;margin-right:8px;border-radius:4px">SIFAKOM</a>
  <div class="lnav-links">
   <a class="pill" href="login.php">Masuk</a>
  </div>

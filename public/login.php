@@ -1,5 +1,5 @@
 <?php
-require 'lib.php';
+require __DIR__.'/../src/lib.php';
 // Redirect ke app.php jika sudah login
 if(me()){header('Location: app.php');exit;}
 $err='';
@@ -34,7 +34,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  <div class="split-left">
   <div class="split-left-inner">
    <div class="split-nav">
-    <a class="brand" href="index.php"><img src="logo.jpeg" alt="SIFAKOM Logo" style="height:26px;vertical-align:middle;margin-right:8px;border-radius:4px">SIFAKOM</a>
+    <a class="brand" href="index.php"><img src="assets/img/logo.jpeg" alt="SIFAKOM Logo" style="height:26px;vertical-align:middle;margin-right:8px;border-radius:4px">SIFAKOM</a>
     <a href="index.php" class="btn-outline-white">Kembali ke Portal →</a>
    </div>
    
