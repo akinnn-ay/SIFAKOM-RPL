@@ -11,18 +11,19 @@ function val($s,$a=[]){return q($s,$a)->fetchColumn();}
 if(!val("select name from sqlite_master where name='users'")){
  $db->exec("create table users(id integer primary key,nama,username unique,password_hash,role,angkatan);
  create table fasilitas(id integer primary key,nama,jenis,lokasi,kapasitas,total,tersedia,kondisi default 'baik',aktif default 1);
- create table jadwal_rutin(id integer primary key,fasilitas_id,hari,mulai,selesai,ket);
+ create table jadwal_rutin(id integer primary key,fasilitas_id,hari,mulai,selesai,ket,angkatan);
  create table peminjaman(id integer primary key,user_id,kegiatan,tgl,status default 'menunggu');
  create table detail(id integer primary key,peminjaman_id,fasilitas_id,mulai,selesai,jumlah default 1,status default 'menunggu',catatan);
  create table pengembalian(id integer primary key,detail_id,waktu,kondisi,catatan);
  create table riwayat(id integer primary key,peminjaman_id,user_id,lama,baru,waktu,catatan);");
  $p=password_hash('sifakom123',PASSWORD_DEFAULT);
- foreach([['Ainul Mahasiswa','mhs','mahasiswa','2023'],['Nadia Perwakilan','rep','perwakilan','2023'],['Maya Fasilitas','fasilitas','pengelola_fasilitas',''],['Jayanto Inventaris','inventaris','pengelola_inventaris',''],['Admin Prodi','admin','admin','']] as $u)
+ foreach([['Ainul Mahasiswa','mhs','mahasiswa','2023'],['Nadia Perwakilan','rep','perwakilan','2023'],['Maya Fasilitas','fasilitas','pengelola',''],['Admin Prodi','admin','admin','']] as $u)
   q("insert into users(nama,username,password_hash,role,angkatan) values(?,?,?,?,?)",[$u[0],$u[1],$p,$u[2],$u[3]]);
  q("insert into fasilitas(nama,jenis,lokasi,kapasitas) values('Ruang Kuliah 1','Ruangan','Gedung FMIPA Lt.1',40),('Ruang Kuliah 2','Ruangan','Gedung FMIPA Lt.1',40),('Ruang Seminar','Ruangan','Gedung FMIPA Lt.2',80)");
  q("insert into fasilitas(nama,jenis,lokasi,total,tersedia) values('Proyektor Epson','Proyektor','Ruang Inventaris',4,4)");
- q("insert into jadwal_rutin(fasilitas_id,hari,mulai,selesai,ket) values(1,1,'08:00','10:30','Algoritma & Pemrograman'),(2,3,'13:00','15:30','Basis Data')");
+ q("insert into jadwal_rutin(fasilitas_id,hari,mulai,selesai,ket,angkatan) values(1,1,'08:00','10:30','Algoritma & Pemrograman','2023'),(2,3,'13:00','15:30','Basis Data','2023')");
 }
+if(!in_array('angkatan',array_column(rows("pragma table_info(jadwal_rutin)"),'name')))$db->exec("alter table jadwal_rutin add column angkatan"); // migrasi untuk database lama
 function me(){return isset($_SESSION['u'])?row("select * from users where id=?",[$_SESSION['u']]):null;}
 function need($roles=null){$u=me();if(!$u){header('Location: index.php');exit;}if($roles&&!in_array($u['role'],$roles)){http_response_code(403);exit('Akses ditolak untuk peran Anda.');}return $u;}
 function csrf(){return $_SESSION['t']??=bin2hex(random_bytes(16));}

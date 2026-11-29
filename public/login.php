@@ -86,8 +86,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
      <label for="password">KATA SANDI</label>
      <div class="input-with-icon">
       <input type="password" id="password" name="password" placeholder="Kata sandi" required autocomplete="current-password">
-      <button type="button" class="toggle-password" aria-label="Tampilkan kata sandi">
-       <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <button type="button" class="toggle-password" aria-label="Tampilkan kata sandi" aria-pressed="false" title="Tampilkan kata sandi">
+       <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+       <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
       </button>
      </div>
     </div>
@@ -104,18 +105,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    </form>
    
    <div class="quick-accounts">
-    <p class="quick-title">Belum punya akun? <a href="#">Hubungi Administrator</a>.</p>
-   </div>
-   
-   <div class="demo-accounts">
-    <p class="demo-label">Coba dengan akun demo:</p>
-    <div class="demo-chips">
-     <button class="demo-chip" data-user="mhs" data-pass="sifakom123">Mahasiswa</button>
-     <button class="demo-chip" data-user="rep" data-pass="sifakom123">Perwakilan</button>
-     <button class="demo-chip" data-user="fasilitas" data-pass="sifakom123">Fasilitas</button>
-     <button class="demo-chip" data-user="inventaris" data-pass="sifakom123">Inventaris</button>
-     <button class="demo-chip" data-user="admin" data-pass="sifakom123">Admin</button>
-    </div>
+    <p class="quick-title">Belum punya akun? <a href="https://wa.me/6282290639874?text=Halo%20Administrator%20SIFAKOM%2C%20saya%20ingin%20meminta%20akun." target="_blank" rel="noopener">Hubungi Administrator</a>.</p>
    </div>
   </div>
   
@@ -150,24 +140,24 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   showSlide(currentSlide);
  },5000);
  
- // Demo account quick fill
- document.querySelectorAll('.demo-chip').forEach(chip=>{
-  chip.addEventListener('click',()=>{
-   const u=document.getElementById('username');
-   const p=document.getElementById('password');
-   if(u)u.value=chip.dataset.user;
-   if(p)p.value=chip.dataset.pass;
-  });
- });
- 
  // Toggle password visibility
  const toggleBtn=document.querySelector('.toggle-password');
  const pwInput=document.getElementById('password');
  if(toggleBtn&&pwInput){
+  const sync=()=>{
+   const tampil=pwInput.type==='text';
+   toggleBtn.setAttribute('aria-pressed',String(tampil));
+   const label=tampil?'Sembunyikan kata sandi':'Tampilkan kata sandi';
+   toggleBtn.setAttribute('aria-label',label);
+   toggleBtn.title=label;
+   toggleBtn.classList.toggle('is-visible',tampil);
+  };
   toggleBtn.addEventListener('click',()=>{
-   const type=pwInput.type==='password'?'text':'password';
-   pwInput.type=type;
+   pwInput.type=pwInput.type==='password'?'text':'password';
+   sync();
+   pwInput.focus({preventScroll:true});
   });
+  sync();
  }
 })();
 </script>
