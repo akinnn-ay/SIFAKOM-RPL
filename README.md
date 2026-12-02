@@ -13,6 +13,39 @@ php -S localhost:8000 -t public
 
 Buka peramban di `http://localhost:8000`. Berkas basis data `database/data.sqlite` dibuat otomatis beserta skema dan data awal jika belum ada.
 
+### Menjalankan di Windows
+
+Kebutuhan: PHP 8.0+ dengan ekstensi `pdo_sqlite` (aktif secara bawaan pada paket PHP resmi dari [windows.php.net](https://windows.php.net/download/), karena basis data aplikasi ini memakai SQLite via PDO).
+
+**Langkah 1 — Pasang PHP:**
+
+1. Buka [windows.php.net/download](https://windows.php.net/download/) dan unduh paket ZIP terbaru PHP 8.x, misalnya berkas `php-8.x.x-nts-Win32-vsxx-x64.zip`.
+2. Ekstrak isinya ke folder, misalnya `C:\php`.
+3. (Opsional) Salin `php.ini-development` menjadi `php.ini` di folder yang sama — pengaturan bawaan sudah cukup untuk aplikasi ini.
+4. Tambahkan `C:\php` ke **Path** sistem: *Start* → ketik `environment variables` → *Edit the system environment variables* → tombol **Environment Variables…** → pilih `Path` di *User variables* → **New** → isi `C:\php` → **OK**.
+5. Buka ulang **Command Prompt/PowerShell** lalu verifikasi dengan:
+
+   ```bat
+   php -v
+   php -m
+   ```
+
+   Pastikan `PDO`, `pdo_sqlite`, dan `sqlite3` ada di daftar `php -m`.
+
+> **Ekstensi basis data:** Di PHP 8 bawaan `pdo_sqlite` sudah aktif, jadi umumnya tidak perlu mengubah `php.ini`. Bila muncul error *"could not find driver"* (mis. karena memakai XAMPP/WAMP atau PHP lama), buka `php.ini`, hapus tanda `;` di depan `extension=pdo_sqlite` dan `extension=sqlite3`, lalu restart PHP.
+
+**Langkah 2 — Jalankan aplikasi:**
+
+1. Buka **Command Prompt atau PowerShell**, lalu jalankan:
+
+   ```bat
+   cd SIFAKOM
+   php -S localhost:8000 -t public
+   ```
+2. **Buka peramban** di `http://localhost:8000`.
+
+> **Catatan:** Di PowerShell, perintah di atas sama persis (tanpa `.\` karena ini perintah internal PHP). Jika `php` tidak dikenali, gunakan path lengkap, mis. `C:\php\php -S localhost:8000 -t public`, atau pastikan folder PHP sudah ditambahkan ke `Path` lalu buka ulang terminalnya.
+
 ## Akun Bawaan Sistem
 
 Kata sandi awal untuk semua akun bawaan: **`sifakom123`**
