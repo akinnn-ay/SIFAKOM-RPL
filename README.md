@@ -50,3 +50,4 @@ SIFAKOM/
 ```
 
 `public/` berfungsi sebagai *document root*. File `app.php` dan `api.php` di dalam `public/` hanya meneruskan ke implementasi di `src/`, sehingga berkas logika inti tidak dapat diakses langsung secara bebas lewat URL.
+
