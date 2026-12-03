@@ -1,0 +1,9 @@
+# Cegah basis data SQLite diunduh lewat web saat di-hosting (Apache/InfinityFree).
+# PHP tetap bisa membaca/menulis berkas ini dari sisi server.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

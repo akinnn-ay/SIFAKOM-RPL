@@ -1,0 +1,9 @@
+# Cegah akses langsung ke berkas logika inti (dipakai untuk hosting Apache,
+# mis. InfinityFree). Tidak berpengaruh pada `php -S` saat pengembangan lokal.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

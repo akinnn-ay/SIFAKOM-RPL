@@ -84,3 +84,31 @@ SIFAKOM/
 
 `public/` berfungsi sebagai *document root*. File `app.php` dan `api.php` di dalam `public/` hanya meneruskan ke implementasi di `src/`, sehingga berkas logika inti tidak dapat diakses langsung secara bebas lewat URL.
 
+## Hosting di InfinityFree
+
+InfinityFree menerapkan `open_basedir` yang membatasi PHP **hanya di dalam folder `htdocs`**. Karena itu `src/` dan `database/` tidak boleh berada di luar `htdocs`; susun ulang saat mengunggah menjadi:
+
+```text
+htdocs/                  ← document root (isi dari public/)
+├── index.php
+├── login.php
+├── app.php
+├── api.php
+├── assets/
+├── src/                 ← isi dari src/ (ikut membawa .htaccess penolak akses)
+└── database/            ← isi dari database/ (ikut membawa .htaccess penolak akses)
+```
+
+Langkah-langkah:
+
+1. Login ke **Client Area** → pilih akun → **Open Control Panel (vPanel)**.
+2. Catat **FTP Details**: host `ftpupload.net`, username hosting, dan password.
+3. Hubungkan FileZilla ke `ftpupload.net` (port 21).
+4. Hapus berkas bawaan di `htdocs/` (mis. `index.html`/`default.php`).
+5. Unggah: isi `public/` → `htdocs/`; folder `src/` → `htdocs/src/`; folder `database/` → `htdocs/database/`. Pastikan `.htaccess` di `src/` dan `database/` ikut terunggah.
+6. Pastikan folder `htdocs/database` dapat ditulis (permission `755`). Berkas `data.sqlite` dibuat otomatis pada kunjungan pertama.
+7. Di vPanel, pilih **PHP 8.x** dan pastikan ekstensi `pdo_sqlite` aktif.
+8. Buka `http://sifakom.rf.gd/` lalu login (mis. `admin` / `sifakom123`).
+
+> **Keamanan:** `.htaccess` di `src/` dan `database/` mencegah berkas logika dan basis data diakses langsung lewat URL. Jangan menaruh `data.sqlite` di lokasi tanpa proteksi karena dapat diunduh siapa saja.
+

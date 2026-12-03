@@ -1,5 +1,5 @@
 <?php
-require __DIR__.'/../src/lib.php';
+require (is_file(__DIR__.'/src/lib.php') ? __DIR__.'/src' : __DIR__.'/../src').'/lib.php';
 // Redirect ke app.php jika sudah login
 if(me()){header('Location: app.php');exit;}
 $err='';
