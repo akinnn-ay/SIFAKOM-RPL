@@ -842,3 +842,28 @@ body.landing.login-page .bg{background:transparent}
 .dt-sep{font-weight:700;color:var(--gray-500)}
 .pick{display:grid;gap:6px;align-content:start}
 .pick input[type=checkbox]{width:20px;height:20px;padding:0;justify-self:start;accent-color:#2563eb;cursor:pointer}
+
+/* Navigasi pengguna */
+.nav-user{display:inline-flex;align-items:center;gap:12px;margin:0}
+.nav-name{color:#fff;opacity:.85;font-size:.9rem}
+.nav-logout{border:1px solid rgba(255,255,255,.3);font-weight:600}
+
+/* Responsif: layar kecil (mobile) */
+@media(max-width:768px){
+  .glass{border-radius:18px;padding:12px 14px;gap:10px 12px}
+  .glass>b{order:1}
+  .nav-user{order:2;margin-left:auto}
+  .glass .links{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .glass .links::-webkit-scrollbar{display:none}
+  .glass .links a{flex:0 0 auto;white-space:nowrap}
+  .h{font-size:1.9rem}
+  .dt-row{flex-direction:column;align-items:stretch}
+  .dt-field{flex:none;width:100%;min-width:0}
+}
+@media(max-width:420px){
+  .glass>b{font-size:1rem}
+  .nav-name{font-size:.82rem;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dt-inputs{flex-wrap:wrap;gap:4px}
+  .dt-inputs input[type=date]{flex:1 1 100%;min-width:0}
+  .dt-inputs select{flex:1 1 0;min-width:0}
+}
