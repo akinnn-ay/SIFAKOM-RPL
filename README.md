@@ -50,12 +50,12 @@ Kebutuhan: PHP 8.0+ dengan ekstensi `pdo_sqlite` (aktif secara bawaan pada paket
 
 Kata sandi awal untuk semua akun bawaan: **`sifakom123`**
 
-| Username | Peran (*Role*) | Hak Akses Utama |
-|---|---|---|
-| `admin` | Administrator | Mengelola akun (tambah, edit nama/angkatan, hapus berproteksi, tetapkan & cabut perwakilan angkatan). |
-| `fasilitas` | Pengelola | Mengelola ruangan, jadwal rutin, stok proyektor, memproses persetujuan, mencatat penyerahan/pengembalian proyektor, dan membersihkan riwayat pengajuan. |
-| `rep` | Perwakilan Angkatan | Mengajukan peminjaman ruangan dan proyektor serta memantau status pengajuannya sendiri. |
-| `mhs` | Mahasiswa | Melihat daftar fasilitas dan jadwal rutin perkuliahan (hanya baca). |
+| Username | Nama | Peran (*Role*) | Angkatan | Hak Akses Utama |
+|---|---|---|---|---|
+| `admin` | Admin SIFAKOM | Administrator | — | Mengelola akun (tambah, edit nama/angkatan, hapus berproteksi, tetapkan & cabut perwakilan angkatan). |
+| `fasilitas` | Pengelola Fasilitas | Pengelola | — | Mengelola ruangan, jadwal rutin, stok proyektor, memproses persetujuan, mencatat penyerahan/pengembalian proyektor, dan membersihkan riwayat pengajuan. |
+| `ay_002` | Ainul Yakin | Perwakilan Angkatan | 2025 | Mengajukan peminjaman ruangan dan proyektor serta memantau status pengajuannya sendiri. |
+| `muz_012` | Maya Ulfa Zakiyah | Mahasiswa | 2025 | Melihat daftar fasilitas dan jadwal rutin perkuliahan (hanya baca). |
 
 > **Catatan:** Administrator dapat mendaftarkan akun baru, mengubah nama dan tahun angkatan, serta mengalihkan atau mencabut status perwakilan angkatan melalui menu **Akun**.
 

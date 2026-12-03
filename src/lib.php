@@ -17,7 +17,7 @@ if(!val("select name from sqlite_master where name='users'")){
  create table pengembalian(id integer primary key,detail_id,waktu,kondisi,catatan);
  create table riwayat(id integer primary key,peminjaman_id,user_id,lama,baru,waktu,catatan);");
  $p=password_hash('sifakom123',PASSWORD_DEFAULT);
- foreach([['Ainul Mahasiswa','mhs','mahasiswa','2023'],['Nadia Perwakilan','rep','perwakilan','2023'],['Maya Fasilitas','fasilitas','pengelola',''],['Admin Prodi','admin','admin','']] as $u)
+ foreach([['Pengelola Fasilitas','fasilitas','pengelola',''],['Admin SIFAKOM','admin','admin',''],['Ainul Yakin','ay_002','perwakilan','2025'],['Maya Ulfa Zakiyah','muz_012','mahasiswa','2025']] as $u)
   q("insert into users(nama,username,password_hash,role,angkatan) values(?,?,?,?,?)",[$u[0],$u[1],$p,$u[2],$u[3]]);
  q("insert into fasilitas(nama,jenis,lokasi,kapasitas) values('Ruang Kuliah 1','Ruangan','Gedung FMIPA Lt.1',40),('Ruang Kuliah 2','Ruangan','Gedung FMIPA Lt.1',40),('Ruang Seminar','Ruangan','Gedung FMIPA Lt.2',80)");
  q("insert into fasilitas(nama,jenis,lokasi,total,tersedia) values('Proyektor Epson','Proyektor','Ruang Inventaris',4,4)");
